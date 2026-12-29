@@ -1,0 +1,22 @@
+{
+  "format": "riftwii-studio/1",
+  "name": "Lagoon",
+  "author": "RiftWii Theme Studio",
+  "description": "Palette for painted menu elements. Custom image overrides stay in place.",
+  "settings": {
+    "accent": "#00AD96",
+    "accent_ink": "#036E70",
+    "chip_on": "#C0F7EE",
+    "glow": "#18E3BF66",
+    "backdrop": "#E4F6F4",
+    "backdrop_stripe": "#D4EDEA",
+    "bar": "#B9DCD9",
+    "glyph": "#244347",
+    "ink": "#183739",
+    "card": "#FFFDFC",
+    "card_edge": "#CECED4",
+    "ink_soft": "#244347",
+    "ink_dim": "#244347",
+    "clock": "#183739"
+  }
+}

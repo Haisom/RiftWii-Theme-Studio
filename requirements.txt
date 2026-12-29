@@ -1,0 +1,14 @@
+altgraph==0.17.5
+imageio-ffmpeg==0.8.2
+packaging==26.4
+pefile==2024.8.26
+pillow==13.0.0
+pyasynchat==1.0.5
+pyasyncore==1.0.5
+pyftpdlib==2.2.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+PySide6_Essentials==6.12.1
+pywin32-ctypes==0.2.3
+setuptools==84.2.1
+shiboken6==6.12.1

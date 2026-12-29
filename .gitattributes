@@ -1,0 +1,12 @@
+* text=auto eol=lf
+# Preserve the exact third-party sources, artwork and license texts.
+upstream/** -text
+data/themes/** -text
+data/OFL.txt -text
+data/Lucide-LICENSE -text
+LICENSE -text
+*.rws binary
+*.png binary
+*.ico binary
+*.ttf binary
+*.wav binary

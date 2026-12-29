@@ -1,0 +1,22 @@
+{
+  "format": "riftwii-studio/1",
+  "name": "Sunrise",
+  "author": "RiftWii Theme Studio",
+  "description": "Palette for painted menu elements. Custom image overrides stay in place.",
+  "settings": {
+    "accent": "#FC745B",
+    "accent_ink": "#B6352D",
+    "chip_on": "#FFDDD8",
+    "glow": "#FF836C66",
+    "backdrop": "#FFEDDA",
+    "backdrop_stripe": "#FFE7D0",
+    "bar": "#F1CBB8",
+    "glyph": "#824243",
+    "ink": "#572332",
+    "card": "#FFFDFC",
+    "card_edge": "#CECED4",
+    "ink_soft": "#824243",
+    "ink_dim": "#824243",
+    "clock": "#572332"
+  }
+}

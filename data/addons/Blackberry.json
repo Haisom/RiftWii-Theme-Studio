@@ -1,0 +1,25 @@
+{
+  "format": "riftwii-studio/1",
+  "name": "Blackberry",
+  "author": "RiftWii Theme Studio",
+  "description": "Palette for painted menu elements. Custom image overrides stay in place.",
+  "settings": {
+    "accent": "#DE92FF",
+    "accent_ink": "#F3C6FF",
+    "chip_on": "#53325F",
+    "glow": "#E865FF70",
+    "backdrop": "#24172F",
+    "backdrop_stripe": "#362446",
+    "bar": "#392446",
+    "glyph": "#E6BEFF",
+    "ink": "#FFF7FF",
+    "card": "#372247",
+    "card_edge": "#604581",
+    "card_edge_strong": "#82659A",
+    "ink_soft": "#E0CDFA",
+    "ink_dim": "#DBC3EF",
+    "clock": "#F3D5FF",
+    "badge": "#412659",
+    "text_on_accent": "#201229"
+  }
+}
