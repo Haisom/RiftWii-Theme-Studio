@@ -10,3 +10,4 @@ LICENSE -text
 *.ico binary
 *.ttf binary
 *.wav binary
+windows/notices/** -text -whitespace

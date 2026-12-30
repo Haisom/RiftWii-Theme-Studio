@@ -73,7 +73,9 @@ def bundle():
         for path in package.rglob("*"):
             if path.is_file():
                 z.write(path, path.relative_to(DIST).as_posix())
-        for name in ["START-HERE.txt", "TESTING.md", "README.md", "ADDONS.md", "INTEGRATIONS.md", "studio_client.py", "docs/controller.png", "docs/integrations.png", "NOTICE.md", "LICENSE", "examples/Studio Aurora.rws",
+        z.writestr("START-HERE.txt", "Local developer build. Open Studio/RiftWii Theme Studio.exe. "
+                   "Keep the _internal folder next to it. See NOTICE.md before sharing.\n")
+        for name in ["TESTING.md", "README.md", "ADDONS.md", "INTEGRATIONS.md", "studio_client.py", "docs/controller.png", "docs/integrations.png", "NOTICE.md", "LICENSE", "examples/Studio Aurora.rws",
                      "docs/editor.png", "docs/design-tools.png", "docs/review.png"]:
             z.write(ROOT/name, name)
     with zipfile.ZipFile(archive, "r") as z:

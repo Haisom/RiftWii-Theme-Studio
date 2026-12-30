@@ -11,7 +11,9 @@ RiftWii Theme Studio is independent of the RiftWii maintainers. Studio code is a
 
 ## Windows distribution
 
-The Windows build uses the versions locked in requirements.txt and the standard CPython runtime. The packaging step collects available license texts in data/licenses. The build uses the open-source options for Qt and its Python bindings.
+The public Windows preview contains Studio source, the compiled Windows launcher, the native painter and the data files described above. [Launcher source](windows/Launcher.cs), [painter source](bridge.cpp), [RiftWii sources](upstream), [build script](engine.py) and [packaging script](windows/package.py) accompany the executables. The [MinGW-w64](https://www.mingw-w64.org/) runtime and [LLVM](https://github.com/llvm/llvm-project) compiler-rt, libc++ and libunwind notices are preserved in [windows/notices](windows/notices). The painter was built with [MSYS2 CLANG64](https://github.com/msys2/MINGW-packages/tree/253c93ee2d549c2a3d50317fad8abb09541a8985) using clang 23.1.7.
+
+The launcher retrieves the original CPython 3.12.10 embedded distribution from Python.org and Windows wheels from PyPI on first run with the user's permission. The [download list](windows/runtime.json) specifies exact versions, file sizes and SHA-256 checksums. The files remain in the installation's runtime folder with their package notices. The public ZIP excludes those downloads. The build uses the open-source options for Qt and its Python bindings.
 
 - [Python](https://www.python.org/), Python Software Foundation license. [Pillow](https://github.com/python-pillow/Pillow), HPND and included library notices.
 - [Qt and PySide6, including Shiboken](https://code.qt.io/cgit/pyside/pyside-setup.git/), The Qt Company and contributors, GPLv3 option. See [Qt sources](https://download.qt.io/archive/qt/) and the [Qt for Python releases](https://download.qt.io/official_releases/QtForPython/).
@@ -19,4 +21,4 @@ The Windows build uses the versions locked in requirements.txt and the standard 
 - [PyInstaller](https://github.com/pyinstaller/pyinstaller) builds the portable version under the bootloader exception. [pyftpdlib](https://github.com/giampaolo/pyftpdlib) is a test-only dependency.
 - The Windows painter bridge is built with [LLVM/Clang](https://github.com/llvm/llvm-project) for MinGW. The included upstream files and Studio source are the inputs to engine.py.
 
-This package is for local evaluation. Before public redistribution, include the relevant license texts, notices and corresponding source for the exact shipped versions of the program and its dependencies.
+The separate PyInstaller builds produced by build.ps1 are for local evaluation. Before redistributing a bundled runtime, include the relevant license texts, notices and corresponding source for the exact shipped versions of the program and its dependencies.

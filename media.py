@@ -13,6 +13,11 @@ from PIL import Image, ImageOps
 from theme import DATA, FRAME, MIB, check_sound, png
 
 FFMPEG = DATA / "ffmpeg.exe"
+if not FFMPEG.is_file():
+    # The public launcher keeps the converter in its original wheel.
+    import imageio_ffmpeg
+    binaries = Path(imageio_ffmpeg.__file__).parent / "binaries"
+    FFMPEG = next(binaries.glob("ffmpeg-win-x86_64-*.exe"), FFMPEG)
 
 
 def open_photo(path, target=(856, 480)):

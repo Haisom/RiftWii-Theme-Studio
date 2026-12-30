@@ -1,11 +1,16 @@
 RiftWii Theme Studio for Windows x64
 
 Extract this whole ZIP into a new folder.
-Open Studio\RiftWii Theme Studio.exe and keep _internal beside it.
+Open RiftWii Theme Studio.exe in the extracted folder.
+On the first run, allow about 140 MB of downloads. Keep the runtime folder
+beside the program. Once setup finishes, you can edit offline.
 Choose Open and select examples\Studio Aurora.rws to try an animated theme.
 
 To connect another app, choose Integrations, then Open palette controller.
 Studio asks you to review changes by default.
+
+This is an independent community preview. For editor support, use
+https://github.com/Haisom/RiftWii-Theme-Studio/issues
 
 README.md covers editing and installing a theme.
 INTEGRATIONS.md covers the local API and studio_client.py.

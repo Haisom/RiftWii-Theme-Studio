@@ -9,3 +9,5 @@ dist/
 data/ffmpeg.exe
 data/licenses/
 *.pyc
+/runtime-*/
+/.setup-*/

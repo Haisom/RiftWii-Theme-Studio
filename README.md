@@ -1,17 +1,21 @@
 # RiftWii Theme Studio
 
-A Windows editor for the [RiftWii theme format](https://github.com/KakarottoCake/Riftwii/blob/main/docs/THEMES.md). It works offline, including media conversion. It connects to your Wii only when you choose the FTP export.
+Create themes for [RiftWii](https://github.com/KakarottoCake/Riftwii) on Windows. Edit colors and artwork, preview the menu in widescreen or 4:3, and check the theme before exporting it to a ZIP, SD card or Wii.
+
+**Independent community preview.** Thanks to KakarottoCake and the RiftWii contributors for the theme kit, parser and painter. Studio is maintained separately. Please [report editor problems here](https://github.com/Haisom/RiftWii-Theme-Studio/issues). Physical Wii testing is still pending.
+
+[**Download the Windows x64 preview**](https://github.com/Haisom/RiftWii-Theme-Studio/releases/download/v0.1.0/RiftWii-Theme-Studio-0.1.0-windows-x64.zip) · [Release notes](https://github.com/Haisom/RiftWii-Theme-Studio/releases/tag/v0.1.0) · [Credits and licenses](NOTICE.md)
+
+![RiftWii Theme Studio with the color editor and a widescreen preview](docs/editor.png)
 
 ## Try it
 
-1. Open **dist → Studio → RiftWii Theme Studio.exe** for the quickest launch. Keep its _internal folder beside it. For a single-file copy, launch **dist → RiftWii Theme Studio.exe**. The standalone x64 build includes the UI, the RiftWii painter, templates and the media converter. It needs no developer tools or installer. The single-file version unpacks its dependencies in a temporary directory each time you open it.
+1. Extract the Windows ZIP to a new folder you can write to. Open **RiftWii Theme Studio.exe**. Allow the first run to download about 140 MB from Python.org and PyPI. Studio checks each download and keeps the components in its own folder. You can edit offline after setup. To try the sample, choose **Open → examples → Studio Aurora.rws** and use **Save as** to make a copy.
 2. Choose **New** and start with Default, Midnight, Indigo or Bookshelf. Give your copy a unique name and author. **Open** accepts an existing project, a theme ZIP or a theme.ini. **Open folder** accepts a single theme directory.
 3. Select a screen on the left. Switch between **16:9** and **4:3** above the preview. Click an image to find its replacement slot. Click text or a swatch to pick a color. Use **Snapshot** to save a PNG of the preview.
 4. Press **Ctrl+S** for a project. **Ctrl+Z** undoes a change and **Ctrl+Y** redoes it. An automatic recovery copy is kept in `%LOCALAPPDATA%\RiftWii Theme Studio\Recovery.rws`. Choose **Recover autosave** before you start editing another project. Each new autosave replaces this one recovery copy.
 5. Click the checks below the preview to review the file sizes, animation memory and settings. Choose **Export** to create a ZIP, write a folder, install to an SD card, or send to the Wii.
 6. In RiftWii go to **Settings → Theme**, select the new name and accept the menu restart. If the list was already open, reopen it or restart the menu. To switch back, select Default.
-
-![Studio editing a theme](docs/editor.png)
 
 ## Connect another tool
 
@@ -37,10 +41,19 @@ For FTP, start a write-enabled server in RiftWii and enter the Wii address, port
 
 The launcher controls the layout and fonts. This editor previews supported theme settings. The software scenes approximate the launcher’s arrangement, shadows, text and animation. They use original sample covers. Neither the sample library nor preview screenshots appear in exported themes. The asset painter and settings parser come from RiftWii itself. Memory checks measure file sizes and decoded frame storage. They cannot predict all memory shared with the game library on a specific console.
 
-### Development
+## Build from source
 
-Use 64-bit Python 3.12 on Windows with a MinGW-compatible clang++ on PATH. Install the pinned requirements into a virtual environment. Run `python engine.py` to build the native bridge from the included sources and `python prepare.py` to stage the icon, license files and FFmpeg. The optional argument to engine.py is a local RiftWii checkout containing the pinned revision. It refreshes the included files from that revision. See [NOTICE.md](NOTICE.md) before distributing any build.
+The green GitHub **Code** button downloads the source. For a ready-to-run copy, use the Windows preview above. The editor targets the [theme format at the pinned RiftWii revision](https://github.com/KakarottoCake/Riftwii/blob/3d2251839b5109fc2b16b27d9f9632894f8b2ccd/docs/THEMES.md).
 
-Run `python studio.py` for development, `python -m unittest -v test_live test_addons test_studio` for the desktop tests and `python preview_test.py` for screenshots. The test suite uses a disposable local FTP server and temporary files. Run `build.ps1` for the portable build. Pass `--self-test` to the executable to run an isolated startup and export check. Exit code zero means it completed.
+On Windows x64 use Python 3.12 and a MinGW-compatible clang++ on PATH. The preview was built with MSYS2 CLANG64. Run these commands from a Git checkout in PowerShell.
 
-This is an independent tool. Credits, source links and licenses are in [NOTICE.md](NOTICE.md).
+~~~powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe engine.py
+.\.venv\Scripts\python.exe studio.py
+~~~
+
+Run **python windows/package.py** with the environment active to build the public ZIP. The launcher uses the .NET Framework 4 compiler on Windows. Its pinned downloads and checksums are in [windows/runtime.json](windows/runtime.json). Run **python windows/verify.py** to test a fresh installation. The test downloads the pinned runtime and runs the sample handoff, review and startup checks.
+
+For local development, **python prepare.py** stages the icon, converter and notices, and **build.ps1** produces local PyInstaller builds. Passing a local RiftWii checkout to **engine.py** refreshes the included sources from the pinned revision. See [testing](TESTING.md) and [distribution notes](NOTICE.md).

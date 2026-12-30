@@ -2,6 +2,19 @@
 
 The Windows editor and palette controller passed the local checks below. A physical Wii is still needed to confirm SD performance and memory use with a real game library.
 
+## Windows preview
+
+The public Windows ZIP contains the Python and C++ source and two compiled components. The launcher installs the pinned runtime in its own folder and the native painter renders RiftWii artwork. The automatic check below uses a new folder, verifies the archive checksum and runs without a system Python on the editor's search path.
+
+~~~powershell
+python windows/package.py
+python windows/verify.py
+~~~
+
+For a manual check, extract the whole Windows ZIP into a short writable folder, start the launcher and accept the first download. Open Studio Aurora, change the accent, undo and save under a new name. Export a ZIP and open it again. Disconnect from the internet, restart Studio and open the same project. Test the palette controller from Integrations.
+
+If setup fails, check your internet connection and available space. Try extracting to a new folder. Keep original projects safe. If the editor exits unexpectedly, include the error code, Windows version and steps in a [Studio issue](https://github.com/Haisom/RiftWii-Theme-Studio/issues). Leave out pairing codes, account details and private media.
+
 ## Reproduce the desktop checks
 
 After the development setup in [README](README.md), run these commands from the repository with the Python environment active.
@@ -13,7 +26,7 @@ python verify_package.py
 python verify_package.py --bundle
 ```
 
-The last two commands require the outputs of [build.ps1](build.ps1). The bundle check reads back every archive entry and compares the packaged launcher with the tested executable. See [Integrations](INTEGRATIONS.md) for a manual controller check.
+The last two commands check the separate local developer builds made by [build.ps1](build.ps1). The bundle check reads back every archive entry and compares the packaged launcher with the tested executable. See [Integrations](INTEGRATIONS.md) for a manual controller check.
 
 | Check | Result in this build |
 | --- | --- |
